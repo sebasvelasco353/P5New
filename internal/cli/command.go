@@ -1,8 +1,8 @@
+// Package cli creates commands and sub commands needed
 package cli
 
 import (
-	"fmt"
-
+	"github.com/sebasvelasco353/P5New/internal/scaffold"
 	"github.com/spf13/cobra"
 )
 
@@ -12,7 +12,6 @@ var RootCmd = &cobra.Command{
 	Long:  `Creates a new P5.js project on the current folder either using a CDN or local install of the library.`,
 	Args:  cobra.ExactArgs(1),
 	RunE: func(cmd *cobra.Command, args []string) error {
-		fmt.Printf("new P5.js sketch named: %s\n", args[0])
-		return nil
+		return scaffold.CreateFolder(args[0])
 	},
 }
