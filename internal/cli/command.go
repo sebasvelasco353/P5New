@@ -12,6 +12,6 @@ var RootCmd = &cobra.Command{
 	Long:  `Creates a new P5.js project on the current folder either using a CDN or local install of the library.`,
 	Args:  cobra.ExactArgs(1),
 	RunE: func(cmd *cobra.Command, args []string) error {
-		return scaffold.CreateFolder(args[0])
+		return scaffold.CreateProject(args[0], "cdn", "latest")
 	},
 }
