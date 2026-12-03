@@ -2,6 +2,7 @@ package main
 
 import (
 	"context"
+	"errors"
 	"os"
 	"os/signal"
 
@@ -14,6 +15,10 @@ func main() {
 
 	err := cli.RootCmd.ExecuteContext(ctx)
 	if err != nil {
-		os.Exit(1)
+		if errors.Is(err, context.Canceled) {
+			os.Exit(131)
+		} else {
+			os.Exit(1)
+		}
 	}
 }
