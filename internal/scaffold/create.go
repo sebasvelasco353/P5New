@@ -2,6 +2,7 @@
 package scaffold
 
 import (
+	"context"
 	"io/fs"
 	"os"
 	"path"
@@ -34,7 +35,7 @@ func writeTemplate(entry fs.DirEntry, templateDir, folderName string, templateDa
 	return nil
 }
 
-func CreateProject(folderName, templateType, p5Version string) error {
+func CreateProject(ctx context.Context, folderName, templateType, p5Version string) (err error) {
 	templateDir := path.Join("templates", templateType)
 	templateData := data{ProjectName: folderName, P5Version: p5Version}
 
@@ -47,8 +48,15 @@ func CreateProject(folderName, templateType, p5Version string) error {
 	if err != nil {
 		return err
 	}
-
+	defer func() {
+		if err != nil {
+			os.RemoveAll(folderName)
+		}
+	}()
 	for _, entry := range entries {
+		if ctx.Err() != nil {
+			return ctx.Err()
+		}
 		if strings.HasSuffix(entry.Name(), ".tmpl") {
 			if err := writeTemplate(entry, templateDir, folderName, templateData); err != nil {
 				return err
