@@ -37,7 +37,10 @@ func writeTemplate(entry fs.DirEntry, templateDir, folderName string, templateDa
 
 func CreateProject(ctx context.Context, folderName, templateType, p5Version string) (err error) {
 	templateDir := path.Join("templates", templateType)
-	templateData := data{ProjectName: folderName, P5Version: p5Version}
+	templateData := data{
+		ProjectName: folderName,
+		P5Version:   p5Version,
+	}
 
 	entries, err := fs.ReadDir(templateFS, templateDir)
 	if err != nil {

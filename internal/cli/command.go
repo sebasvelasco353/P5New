@@ -7,7 +7,10 @@ import (
 	"github.com/spf13/cobra"
 )
 
-var versionOverride string
+var (
+	versionOverride      string
+	templateTypeOverride bool
+)
 
 var RootCmd = &cobra.Command{
 	Use:   "p5new",
@@ -22,15 +25,22 @@ var RootCmd = &cobra.Command{
 	},
 	RunE: func(cmd *cobra.Command, args []string) error {
 		var version string
+		templateType := "cdn"
+
 		if cmd.Flags().Changed("p5-version") {
 			version = versionOverride
 		} else {
 			version, _ = registry.GetP5Version(cmd.Context())
 		}
-		return scaffold.CreateProject(cmd.Context(), args[0], "cdn", version)
+
+		if cmd.Flags().Changed("vite") {
+			templateType = "vite"
+		}
+		return scaffold.CreateProject(cmd.Context(), args[0], templateType, version)
 	},
 }
 
 func init() {
 	RootCmd.Flags().StringVar(&versionOverride, "p5-version", "", "override the resolved p5 version (must be 2.0.0 or newer)")
+	RootCmd.Flags().BoolVar(&templateTypeOverride, "vite", false, "override the template type to use vite")
 }
